@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probabilistic-identity-graph"
+version = "0.1.0"
+description = "Probabilistic identity resolution: cross-device graph construction with deterministic and probabilistic edges, MinHash + LSH, and confidence-weighted clustering."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Murat Ova", email = "murat@productphilosophy.com" }
+]
+keywords = [
+    "identity-resolution",
+    "cookieless",
+    "fingerprinting",
+    "minhash",
+    "locality-sensitive-hashing",
+    "entity-resolution",
+    "graph-clustering",
+    "first-party-data"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis"
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.10",
+    "scikit-learn>=1.2",
+    "networkx>=3.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/benovamurat/probabilistic-identity-graph"
+Article = "https://productphilosophy.com/articles/identity-resolution-cookieless-probabilistic"
+Issues = "https://github.com/benovamurat/probabilistic-identity-graph/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
